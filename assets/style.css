@@ -190,20 +190,25 @@ main > ol > li + li, section > ol > li + li { margin-top: 6px; }
 /* Wide: the menu is a 200 px column at the left, sticky, with the theme switch above it (so the
    switch is on the first screen even of a 1280 x 720 window, and stays in view while scrolling). The
    text, the masthead, every figure, the table and the captions share one width here, --desk, so the
-   page has one left edge and one right edge: --col and --wide are both set to it. 1240 px is where
-   the menu fits beside it (200 menu + 48 gap + 840 + 2 x 16 gutter = 1120). Between 1000 and 1239 px
+   page has one left edge and one right edge: --col and --wide are both set to it. That column is
+   centred in the window and the menu sits to its left (so the menu is off-centre, the text is not).
+   1240 px is where the menu fits beside it (200 menu + 48 gap + 840 + 2 x 16 gutter = 1120). Between 1000 and 1239 px
    the menu is collapsed, the column is 680 px and wide figures (940 px) stay centred on it (the
    .fig.wide rule under "figures"). */
 @media (min-width: 1240px) {
   .page {
     --desk: 840px; --col: var(--desk); --wide: var(--desk);
     --toc: 200px; --toc-gap: 48px;
-    max-width: calc(var(--toc) + var(--toc-gap) + var(--wide) + 2 * 16px);
-    display: grid; grid-template-columns: var(--toc) minmax(0, var(--col)); column-gap: var(--toc-gap);
-    grid-template-areas: ". head" "side main";
+    /* The reading column is centred in the window and the menu hangs to its left. The two side
+       tracks share the free space equally; when the window is too narrow for that, the left one
+       keeps the room the menu needs and the column sits as near the centre as it can. */
+    max-width: none;
+    display: grid; column-gap: 0;
+    grid-template-columns: minmax(calc(var(--toc) + var(--toc-gap)), 1fr) minmax(0, var(--col)) minmax(0, 1fr);
+    grid-template-areas: ". head ." "side main .";
   }
   .masthead { grid-area: head; }
-  .side { grid-area: side; margin: 0; padding-top: 12px; }
+  .side { grid-area: side; justify-self: end; width: var(--toc); margin: 0 var(--toc-gap) 0 0; padding-top: 12px; }
   main { grid-area: main; }
   .side-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow-y: auto; margin: -4px; padding: 4px; }
   .toc { --toc-wide: 1; }
