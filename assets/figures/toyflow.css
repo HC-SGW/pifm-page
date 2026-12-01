@@ -1,0 +1,21 @@
+/* fig-toyflow: the exact flow for the square. Colours are tokens from assets/style.css only. */
+.toyflow-svg .pf-axis text, .toyflow-svg .pf-axis-title { font-size: 12px; }
+.toyflow-sm { font-size: 12px; }
+.toyflow-muted { fill: var(--muted); }
+.toyflow-p { font-weight: 400; fill: var(--muted); }
+.toyflow-num { font-size: var(--fig-text); fill: var(--fg); font-variant-numeric: tabular-nums; }
+
+.toyflow-valid { fill: none; stroke: var(--c-ink); stroke-width: 1.6; }
+.toyflow-invalid { stroke: var(--c-ref); stroke-width: 1; }
+
+.toyflow-start circle { fill: var(--c-prior); fill-opacity: 0.32; }
+.toyflow-paths polyline { fill: none; stroke: var(--c-flow); stroke-width: 1; stroke-opacity: 0.16; stroke-linejoin: round; }
+.toyflow-ends circle { fill: var(--c-flow); stroke: var(--bg); stroke-width: 0.8; }
+/* the K = 1 label sits on the sample cloud: a wide ring of page ground clears the dots and paths around every letter */
+.toyflow-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 9px; stroke-linejoin: round; }
+
+.toyflow-track { stroke: none; }
+.toyflow-bar { stroke: none; }
+.toyflow-target { stroke: var(--c-ink); stroke-width: 2; }
+/* the readout keeps two lines, so the K = 1 sentence does not move the page */
+#fig-toyflow .fig-readout { min-height: 3.2em; }

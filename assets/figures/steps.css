@@ -1,0 +1,21 @@
+/* fig-steps: the running graph across the step count K. Colours come from the tokens in style.css. */
+#fig-steps .steps-t { font-size: 12px; fill: var(--fg); }
+#fig-steps .steps-title { font-size: 13.5px; }
+#fig-steps .steps-lane { fill: var(--muted); }
+#fig-steps .pf-axis text, #fig-steps .pf-axis-title { font-size: 12px; }
+
+/* strips: a thin centre line per strip; histogram bars above it = masked pairs that are truly edges
+   (strong red), below it = masked pairs that are truly non-edges (pale red with a red edge) */
+#fig-steps .steps-base { stroke: var(--c-axis); stroke-width: 1; shape-rendering: crispEdges; }
+#fig-steps .steps-bar-edge rect { fill: var(--c-masked); }
+#fig-steps .steps-bar-non rect { fill: var(--c-masked-non); stroke: var(--c-masked); stroke-width: 0.75; }
+#fig-steps .steps-hit rect { fill: transparent; stroke: none; cursor: crosshair; }
+#fig-steps .steps-hi { fill: none; stroke: var(--fg); stroke-width: 1.5; pointer-events: none; }
+
+/* matrix: masked pairs that are truly edges are outlined in the masked red */
+#fig-steps .pf-cell-outline { stroke: var(--c-masked); stroke-width: 1.75; }
+
+/* the AUC row above the slider */
+#fig-steps .steps-aucrow { margin: 2px 0 0; }
+#fig-steps .steps-aucrow svg { display: block; overflow: visible; }
+#fig-steps .steps-aucline { fill: none; stroke: var(--c-ref); stroke-width: 1.25; stroke-linejoin: round; }

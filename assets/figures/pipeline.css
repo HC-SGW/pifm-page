@@ -1,0 +1,83 @@
+/* fig-pipeline: inputs → start → (flow) → reconstruction, with the truth framed as the reference.
+   Five stages (pipeline.js): anything not yet reached carries .pipeline-off and is dimmed in place.
+   Colours are tokens only. */
+.pipeline-wrap { position: relative; outline-offset: 4px; border-radius: var(--radius); }
+.pipeline-wrap > svg { position: absolute; left: 0; top: 0; }
+.pipeline-head-label {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  text-align: center; line-height: 1.25; padding-bottom: 6px; box-sizing: border-box;
+  font-size: var(--fig-text); color: var(--fg); pointer-events: none; white-space: nowrap;
+}
+.pipeline-head-label.one { flex-direction: row; justify-content: center; align-items: flex-end; gap: 6px; }
+.pipeline-word { font-weight: 600; }
+.pipeline-sym { color: var(--muted); }
+.pipeline-sym .katex { font-size: 1.05em; color: var(--fg); }
+.pipeline-note { font-size: 12px; color: var(--muted); }
+/* inputs: smaller headings (quieter by size, not by colour: in --fg they stay clearly live next to the
+   dimmed placeholder headings of the stages not yet reached) */
+.pipeline-head-label.input { font-size: 12.5px; padding-bottom: 5px; gap: 5px; }
+/* the reference: regular weight, muted word */
+.pipeline-head-label.ref .pipeline-word { font-weight: 500; color: var(--muted); }
+.pf-svg .pipeline-op { font-size: 12.5px; fill: var(--muted); }
+.pipeline-arrow { fill: none; stroke: var(--c-ref); stroke-width: 1.5; stroke-linejoin: round; }
+.pipeline-head { fill: var(--c-ref); stroke: none; }
+/* the refinement arrow: the backbone of the figure */
+.pipeline-arrow.main { stroke: var(--fg); stroke-width: 2.25; }
+.pipeline-head.main { fill: var(--fg); }
+.pipeline-compare { stroke: var(--c-ref); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+.pipeline-compare-tick { stroke: var(--c-ref); stroke-width: 1.5; }
+.pipeline-frame { fill: none; stroke: var(--c-ref); stroke-width: 1; stroke-dasharray: 3 3; }
+.pipeline-readout { margin-top: 12px; }
+.pipeline-stage-name { color: var(--fg); font-weight: 600; }
+.pipeline-ring { pointer-events: none; }
+.pipeline-hi-halo { fill: none; stroke: var(--bg); stroke-width: 4; }
+.pipeline-hi-ring { fill: none; stroke: var(--fg); stroke-width: 1.75; }
+
+/* ---------- stages ----------
+   A panel not yet reached keeps its place: a dashed placeholder square with a faint heading.
+   Its cells and its ring are hidden; the arrows and labels of its stage are all but hidden. */
+.pipeline-ph { fill: none; stroke: var(--c-axis); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0; }
+.pipeline-cells, .pipeline-ring, .pipeline-ph, .pipeline-staged { transition: opacity 0.9s ease-in-out; }
+.pipeline-panel.pipeline-off .pipeline-ph { opacity: 1; }
+.pipeline-panel.pipeline-off .pipeline-cells { opacity: 0; }
+.pipeline-panel.pipeline-off .pipeline-ring { opacity: 0; }
+.pipeline-head-label.pipeline-off { opacity: 0.24; }
+.pipeline-ops .pipeline-off { opacity: 0.16; }
+/* the Truth's reference frame waits for stage 5, so before it the Truth placeholder is one dashed square like the others */
+.pipeline-ops .pipeline-off .pipeline-frame { opacity: 0; }
+/* durations match pipeline.js: the prior's scores fade in over 1 s (stage 2, T_PRIOR); After the flow
+   arrives in 0.8 s (stage 4, T_FADE) before the script morphs its cells; the Truth in 0.9 s (stage 5, T_TRUTH).
+   Start's cells (stage 3) are under script control while the Combine beats run. */
+.pipeline-wrap[data-stage="2"] .pipeline-cells { transition-duration: 1s; }
+.pipeline-wrap[data-stage="3"] .pipeline-cells, .pipeline-wrap[data-stage="4"] .pipeline-cells { transition-duration: 0.8s; }
+
+/* ---------- the Combine beats (stage 3; data-beat on the wrap, set by pipeline.js) ----------
+   The bracket is swapped for its two arms so each can be dimmed; for the beat on show, the source panel and
+   its arm lead and the other input and its arm are dimmed (not hidden), and a --fg line runs from the source
+   along its arm into Start. At rest (no data-beat) the group is hidden and the plain bracket is drawn, as before. */
+.pipeline-beats { visibility: hidden; }
+.pipeline-wrap[data-beat] .pipeline-beats { visibility: visible; }
+.pipeline-wrap[data-beat] .pipeline-bracket { visibility: hidden; }
+.pipeline-panel, .pipeline-arm, .pipeline-sweep { transition: opacity 0.6s ease-in-out; }
+.pipeline-wrap[data-beat] .pipeline-head-label { transition-duration: 0.6s; }
+.pipeline-sweep { opacity: 0; }
+.pipeline-wrap[data-beat="obs"] .pipeline-sweep.obs, .pipeline-wrap[data-beat="prior"] .pipeline-sweep.prior { opacity: 1; }
+.pipeline-sweep-line { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; }
+.pipeline-sweep-head { fill: var(--fg); stroke: none; }
+.pipeline-wrap[data-beat="obs"] .pipeline-arm.prior,
+.pipeline-wrap[data-beat="obs"] .pipeline-panel.pipeline-p1,
+.pipeline-wrap[data-beat="obs"] .pipeline-head-label.pipeline-p1,
+.pipeline-wrap[data-beat="prior"] .pipeline-arm.obs,
+.pipeline-wrap[data-beat="prior"] .pipeline-panel.pipeline-p0,
+.pipeline-wrap[data-beat="prior"] .pipeline-head-label.pipeline-p0 { opacity: 0.3; }
+/* a jump (not a step forward by one) and reduced motion: switch at once */
+.pipeline-wrap.pipeline-instant *, .pipeline-wrap.pipeline-instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-wrap * { transition: none !important; }
+}
+
+/* ---------- controls ---------- */
+/* touch targets at least 32 px high; on a phone the selector shows the numbers 1 to 5 */
+#fig-pipeline .fig-controls .seg button, #fig-pipeline .fig-controls .btn { min-height: 32px; }
+#fig-pipeline .fig-controls.pipeline-narrow .seg button { min-width: 40px; padding-inline: 8px; font-variant-numeric: tabular-nums; }
+#fig-pipeline .fig-controls.pipeline-narrow { gap: 12px 16px; }
