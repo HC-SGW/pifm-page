@@ -146,13 +146,13 @@
 <section id="start">
   <h2>Prior-informed start</h2>
 <!-- essay -->
-  <p>PIFM starts its flow at the prior. Its two stages follow the two ends of the curve. In the first stage, any link predictor produces the prior, which stands in for the posterior mean. In the second stage, a flow starts from the prior and carries it toward the distribution of real graphs. We call the matrix that the flow begins from the start, $A_0$. It keeps every observed entry and fills every masked pair with the prior’s score. The figure follows the running graph from the mask, through both stages, to the evaluation.</p>
+  <p>PIFM starts its flow at the prior. Its two stages follow the two ends of the curve. In the first stage, any link predictor produces the prior, which stands in for the posterior mean. In the second stage, a flow starts from the prior and carries it toward the distribution of real graphs. We call the matrix that the flow begins from the start, $A_0$. It keeps every observed entry and fills every masked pair with the prior’s score. The figure follows the running graph from the mask through both stages. The flow returns a score for each masked pair. Cutting the scores at a threshold chosen on validation graphs gives a graph, which we compare with the truth.</p>
 <!-- /essay -->
   <figure class="fig wide" id="fig-pipeline">
     <div class="fig-controls"></div>
     <div class="fig-stage"></div>
     <ul class="fig-legend"></ul>
-    <figcaption>PIFM on the running graph, with the LPFormer prior.</figcaption>
+    <figcaption>PIFM on the running graph, with the LPFormer prior and one step of the flow.</figcaption>
   </figure>
 <!-- essay -->
   <p>Written out, the start is</p>

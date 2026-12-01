@@ -189,12 +189,14 @@ main > ol > li + li, section > ol > li + li { margin-top: 6px; }
 
 /* Wide: the menu is a 200 px column at the left, sticky, with the theme switch above it (so the
    switch is on the first screen even of a 1280 x 720 window, and stays in view while scrolling). The
-   reading column keeps --col, the masthead aligns with it, and wide figures keep --wide but
-   extend to the right of the column only. 1240 px = 200 menu + 48 gap + 940 wide figure
-   + 2 x 16 gutter (1220) + 20 for a classic scrollbar. Between 1000 and 1239 px the menu is
-   collapsed and wide figures stay centred on the column (the .fig.wide rule under "figures"). */
+   text, the masthead, every figure, the table and the captions share one width here, --desk, so the
+   page has one left edge and one right edge: --col and --wide are both set to it. 1240 px is where
+   the menu fits beside it (200 menu + 48 gap + 840 + 2 x 16 gutter = 1120). Between 1000 and 1239 px
+   the menu is collapsed, the column is 680 px and wide figures (940 px) stay centred on it (the
+   .fig.wide rule under "figures"). */
 @media (min-width: 1240px) {
   .page {
+    --desk: 840px; --col: var(--desk); --wide: var(--desk);
     --toc: 200px; --toc-gap: 48px;
     max-width: calc(var(--toc) + var(--toc-gap) + var(--wide) + 2 * 16px);
     display: grid; grid-template-columns: var(--toc) minmax(0, var(--col)); column-gap: var(--toc-gap);
@@ -226,7 +228,7 @@ main > ol > li + li, section > ol > li + li { margin-top: 6px; }
             </figure> */
 .fig { margin: 36px 0 44px; min-width: 0; }
 @media (min-width: 1000px) { .fig.wide { margin-inline: calc((var(--col) - var(--wide)) / 2); } }
-@media (min-width: 1240px) { .fig.wide { margin-inline: 0 calc(var(--col) - var(--wide)); } }   /* menu shown: extend right only */
+@media (min-width: 1240px) { .fig.wide { margin-inline: 0; } }   /* menu shown: one shared width, see .page */
 .fig-stage { position: relative; min-width: 0; }
 .fig-stage svg { display: block; overflow: visible; max-width: 100%; }
 .fig-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; margin: 0 0 16px; }
