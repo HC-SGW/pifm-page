@@ -1,4 +1,4 @@
-/* fig-tradeoff: the measured distortion-perception plane (same orientation as fig-dp). Figure-only styles; colours come from the kit tokens. */
+/* fig-tradeoff: the measured perception-distortion plane (same orientation as fig-dp). Figure-only styles; colours come from the kit tokens. */
 
 /* Tick labels and axis titles at 12 px (the kit's small size is 11.5 px). */
 #fig-tradeoff .pf-axis text { font-size: 12px; }

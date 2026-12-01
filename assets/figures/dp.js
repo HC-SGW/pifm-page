@@ -1,4 +1,4 @@
-/* fig-dp: "Distortion-perception trade-off". A schematic in the design of the first figure of
+/* fig-dp: "Perception-distortion tradeoff". A schematic in the design of the first figure of
    Blau and Michaeli (2018), drawn by this script in the page's colours. No measured numbers and no ticks.
    Horizontal: Distortion (left is less distortion). Vertical: Perception, a perception index (down is better).
    As in the reference: both axes are plain lines with arrowheads; one convex curve falls from the top left to
@@ -51,7 +51,7 @@
       function Y(v) { return Y0 - v * ph; }
 
       var svg = P.newSvg(fig.stage, W, H,
-        'Schematic distortion-perception trade-off, drawn after Blau and Michaeli (2018), with no measured values. ' +
+        'Schematic perception-distortion tradeoff, drawn after Blau and Michaeli (2018), with no measured values. ' +
         'Horizontal axis: distortion, where left is less distortion. Vertical axis: perception, where down is better ' +
         'perception. A convex curve falls from the upper left to the lower right. The region below and to the left of ' +
         'the curve is shaded and labeled Impossible; the region above it is labeled Possible. An ink dot at the upper-left ' +

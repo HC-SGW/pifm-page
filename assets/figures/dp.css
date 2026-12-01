@@ -1,4 +1,4 @@
-/* fig-dp: the schematic distortion-perception curve, in the design of Blau and Michaeli (2018).
+/* fig-dp: the schematic perception-distortion curve, in the design of Blau and Michaeli (2018).
    Figure-only styles; colours come from the kit tokens. */
 #fig-dp .dp-svg { display: block; }   /* left-aligned, like every sibling figure and its caption */
 

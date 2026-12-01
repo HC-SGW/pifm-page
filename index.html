@@ -53,7 +53,7 @@
         <ol>
           <li><a href="#task">Problem formulation</a></li>
           <li><a href="#edgewise">Edge-wise link prediction</a></li>
-          <li><a href="#dp">Distortion-perception trade-off</a></li>
+          <li><a href="#dp">Perception-distortion tradeoff</a></li>
           <li><a href="#start">Prior-informed start</a></li>
           <li><a href="#flow">Flow refinement</a></li>
           <li><a href="#real">Refinement on a real graph</a></li>
@@ -121,9 +121,9 @@
 </section>
 
 <section id="dp">
-  <h2>Distortion-perception trade-off</h2>
+  <h2>Perception-distortion tradeoff</h2>
 <!-- essay -->
-  <p>The trade-off comes from image restoration. Blau and Michaeli showed that when a signal is restored from a degraded observation, the restoration closest to the truth on average and the restoration that looks like real data are in general different. A restored image with the lowest error is blurry, and a sharp one has a higher error. The result does not depend on the signal being an image, and we apply it to graphs.</p>
+  <p>The tradeoff comes from image restoration. <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Blau_The_Perception-Distortion_Tradeoff_CVPR_2018_paper.pdf" target="_blank" rel="noopener">Blau and Michaeli</a> showed that when a signal is restored from a degraded observation, the restoration closest to the truth on average and the restoration that looks like real data are in general different. A restored image with the lowest error is blurry, and a sharp one has a higher error. The result does not depend on the signal being an image, and we apply it to graphs.</p>
   <p>For any signal, the distortion is how far a reconstruction lies from its truth, on average. The perception is how far the distribution of the reconstructions lies from that of real data. Lower is better for both. The figure shows both on a photograph and on the square. The posterior mean, the average of every completion that agrees with the observation, is a blurred photograph or a square with 0.6 on each diagonal: closest to the truth on average, and unlike any real photograph or graph. A posterior sample, one such completion drawn at random, looks real and has twice the distortion.</p>
 <!-- /essay -->
   <figure class="fig" id="fig-dpdemo">
@@ -139,7 +139,7 @@
     <div class="fig-controls"></div>
     <div class="fig-stage"></div>
     <ul class="fig-legend"></ul>
-    <figcaption>The distortion-perception trade-off as a schematic with no measured values, redrawn after Blau and Michaeli (2018).</figcaption>
+    <figcaption>The perception-distortion tradeoff as a schematic with no measured values, redrawn after <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Blau_The_Perception-Distortion_Tradeoff_CVPR_2018_paper.pdf" target="_blank" rel="noopener">Blau and Michaeli (2018)</a>.</figcaption>
   </figure>
 </section>
 
@@ -203,7 +203,7 @@
 <section id="tradeoff">
   <h2>Effect of the step count</h2>
 <!-- essay -->
-  <p>We observe the distortion-perception trade-off as the step count grows: one step gives the lowest distortion, and on sparse graphs many steps give the best perception. We measure distortion as 100 minus the AUC on the masked pairs, and perception as the NSPDK MMD² between the reconstructed graphs and the real test graphs. The figure plots them on the axes of the schematic, with the LPFormer prior, on ENZYMES and on two more benchmarks, PROTEINS and IMDB-B.</p>
+  <p>We observe the perception-distortion tradeoff as the step count grows: one step gives the lowest distortion, and on sparse graphs many steps give the best perception. We measure distortion as 100 minus the AUC on the masked pairs, and perception as the NSPDK MMD² between the reconstructed graphs and the real test graphs. The figure plots them on the axes of the schematic, with the LPFormer prior, on ENZYMES and on two more benchmarks, PROTEINS and IMDB-B.</p>
 <!-- /essay -->
   <figure class="fig" id="fig-tradeoff">
     <div class="fig-controls"></div>
